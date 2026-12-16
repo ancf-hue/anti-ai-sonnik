@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Анти-ИИ Сонник — напишите сон, мы скажем, что он значит</title>
+  <meta name="description" content="Бесплатный социальный проект: вы пишете, что приснилось — мы говорим, что это значит. Без нейросетей, анонимно, бесплатно." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ancf-hue.github.io/sonnik/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Анти-ИИ Сонник — напишите сон, мы скажем, что он значит" />
+  <meta property="og:description" content="Бесплатный социальный проект: вы пишете, что приснилось — мы говорим, что это значит. Без нейросетей, анонимно, бесплатно." />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="Анти-ИИ Сонник" />
+  <meta property="og:url" content="https://ancf-hue.github.io/sonnik/" />
+  <meta property="og:image" content="https://ancf-hue.github.io/sonnik/og-image.png" />
+  <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Анти-ИИ Сонник — напишите сон, мы скажем, что он значит" />
+  <meta name="twitter:description" content="Бесплатный социальный проект: вы пишете, что приснилось — мы говорим, что это значит." />
+  <meta name="twitter:image" content="https://ancf-hue.github.io/sonnik/og-image.png" />
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" id="appleIcon" href="favicon.ico" />
+  <link rel="manifest" id="manifestLink" />
+  <meta name="theme-color" content="#0f1220" />
+  <script type="application/ld+json">
+  { "@context":"https://schema.org","@type":"WebPage","name":"Анти-ИИ Сонник",
+    "description":"Бесплатный социальный проект: вы пишете, что приснилось — мы говорим, что это значит.",
+    "inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"Анти-ИИ Сонник"},
+    "about":{"@type":"Organization","name":"Anti-AI Shield","url":"https://ancf-hue.github.io/"} }
+  </script>
+  <style>
+    :root{--bg:#0f1220;--bg-soft:#171a2e;--card:#1e2238;--text:#eaeaf5;--muted:#a7abc7;--accent:#7c5cff;--accent-2:#22d3ee;--ok:#34d399;--warn:#fbbf24;--err:#f87171;--radius:16px}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:radial-gradient(1200px 600px at 20% -10%,#2a1f5e 0%,var(--bg) 60%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.55;min-height:100%;overflow-x:hidden}
+    @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+    :focus-visible{outline:2px solid var(--accent-2);outline-offset:2px;border-radius:6px}
+    .skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--accent);color:#fff;padding:10px 16px;border-radius:0 0 10px 0}
+    .skip-link:focus{left:0}
+    .stars-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+    .star{position:absolute;background:#fff;border-radius:50%;opacity:.6;animation:twinkle 3s ease-in-out infinite}
+    @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+    a{color:var(--accent-2);text-decoration:none}a:hover{text-decoration:underline}
+    .container{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgba(15,18,32,.75);border-bottom:1px solid rgba(255,255,255,.06)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1rem}
+    .logo-img{width:36px;height:36px;border-radius:10px;object-fit:cover;display:block;border:1px solid rgba(255,255,255,.12);animation:floatLogo 3s ease-in-out infinite}
+    @keyframes floatLogo{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    .logo-fallback{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-size:18px}
+    nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:var(--muted);font-size:.95rem}nav a:hover{color:var(--text);text-decoration:none}
+    .hero{padding:60px 0 40px;position:relative}
+    .hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+    @media(max-width:760px){.hero-grid{grid-template-columns:1fr}}
+    .hero-text h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 16px;letter-spacing:-.5px}
+    h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .badge{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(124,92,255,.18);border:1px solid rgba(124,92,255,.35);color:#cfc6ff;font-size:.85rem;margin-bottom:18px}
+    .lead{color:var(--muted);font-size:1.1rem;margin:0 0 28px}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:.98rem;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:transform .08s,box-shadow .2s;min-height:44px}
+    .btn:active{transform:translateY(1px)}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),#5b3df0);color:#fff}
+    .btn-primary:hover{box-shadow:0 0 24px rgba(124,92,255,.45)}
+    .btn-ghost{background:transparent;color:var(--text);border-color:rgba(255,255,255,.18)}
+    .btn-ghost:hover{border-color:var(--accent-2);text-decoration:none}
+    .btn:disabled{opacity:.6;cursor:not-allowed}
+    .btn.mini{padding:8px 14px;font-size:.85rem;min-height:36px}
+    .hero-art{display:flex;justify-content:center;align-items:center;position:relative}
+    .hero-art svg{width:100%;max-width:420px;height:auto;filter:drop-shadow(0 20px 40px rgba(124,92,255,.35))}
+    .moon-glow{animation:moonGlow 4s ease-in-out infinite;transform-origin:center}
+    @keyframes moonGlow{0%,100%{filter:drop-shadow(0 0 20px rgba(34,211,238,.4))}50%{filter:drop-shadow(0 0 35px rgba(124,92,255,.7))}}
+    .cloud-drift{animation:drift 8s ease-in-out infinite}@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(15px)}}
+    .cloud-drift-2{animation:drift2 10s ease-in-out infinite}@keyframes drift2{0%,100%{transform:translateX(0)}50%{transform:translateX(-12px)}}
+    .float-slow{animation:floatSlow 6s ease-in-out infinite}@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    section{padding:56px 0}
+    .section-title{font-size:clamp(1.5rem,3vw,2rem);margin:0 0 8px;text-align:center}
+    .section-sub{text-align:center;color:var(--muted);margin:0 auto 36px;max-width:640px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:22px;transition:transform .25s,border-color .25s}
+    .card:hover{transform:translateY(-4px);border-color:rgba(124,92,255,.35)}
+    .card h3{margin:0 0 8px;font-size:1.08rem}.card p{margin:0;color:var(--muted);font-size:.95rem}
+    .card .icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(124,92,255,.22),rgba(34,211,238,.18));margin-bottom:12px;font-size:24px}
+    .examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+    .example{background:var(--bg-soft);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:20px;transition:border-color .25s}
+    .example:hover{border-color:rgba(34,211,238,.35)}
+    .example-icon{font-size:2rem;margin-bottom:10px}
+    .example .dream-text{font-size:.95rem;margin-bottom:10px}
+    .example .dream-text::before{content:"«";color:var(--accent-2)}.example .dream-text::after{content:"»";color:var(--accent-2)}
+    .example .meaning{font-size:.92rem;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px}
+    .example .meaning strong{color:var(--text)}
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:step}
+    .step{position:relative;background:var(--bg-soft);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:22px 22px 22px 64px}
+    .step::before{counter-increment:step;content:counter(step);position:absolute;left:18px;top:18px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0b0d17;font-weight:800;font-size:.95rem}
+    .step h3{margin:0 0 6px;font-size:1.02rem}.step p{margin:0;color:var(--muted);font-size:.93rem}
+    .form-wrap{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:28px;max-width:820px;margin:0 auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+    label{display:block;font-size:.88rem;color:var(--muted);margin-bottom:6px}
+    textarea{width:100%;background:#12152a;color:var(--text);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;font-size:.98rem;font-family:inherit;outline:none;resize:vertical;min-height:160px;transition:border-color .2s,box-shadow .2s}
+    textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,92,255,.18)}
+    .field{margin-bottom:16px}.textarea-wrap{position:relative}
+    .char-counter{position:absolute;right:14px;bottom:10px;font-size:.82rem;color:var(--muted);pointer-events:none;background:rgba(15,18,32,.8);padding:2px 8px;border-radius:8px}
+    .char-counter.ok{color:var(--ok)}.char-counter.warn{color:var(--warn)}.char-counter.err{color:var(--err)}
+    .hint{font-size:.82rem;color:var(--muted);margin-top:6px}
+    .quick-tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+    .quick-tag{padding:8px 14px;border-radius:999px;background:rgba(34,211,238,.10);border:1px solid rgba(34,211,238,.25);color:#a5f3fc;font-size:.82rem;cursor:pointer;transition:all .2s;min-height:36px}
+    .quick-tag:hover{background:rgba(34,211,238,.22);transform:translateY(-1px)}
+    .checkbox{display:flex;align-items:flex-start;gap:10px;font-size:.9rem;color:var(--muted)}
+    .checkbox input{margin-top:3px;accent-color:var(--accent);width:18px;height:18px}
+    .form-status{margin-top:14px;font-size:.92rem;padding:10px 12px;border-radius:10px;display:none}
+    .form-status.err{display:block;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.35);color:#fecaca}
+    .form-status.ok{display:block;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);color:#a7f3d0}
+    .answer{margin-top:18px;padding:24px;border-radius:16px;background:linear-gradient(135deg,rgba(34,211,238,.10),rgba(124,92,255,.08));border:1px solid rgba(34,211,238,.35);display:none}
+    .answer.visible{display:block;animation:answerIn .5s ease}
+    @keyframes answerIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    .answer-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+    .answer h3{margin:0;font-size:1.2rem;color:#a5f3fc;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .answer-category{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(124,92,255,.18);border:1px solid rgba(124,92,255,.35);color:#cfc6ff;font-size:.8rem;font-weight:600}
+    .copy-answer{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:var(--text);padding:8px 14px;border-radius:10px;font-size:.85rem;cursor:pointer;transition:all .2s;min-height:36px}
+    .copy-answer:hover{background:rgba(255,255,255,.12)}
+    .copy-answer.copied{background:rgba(52,211,153,.18);border-color:var(--ok);color:#a7f3d0}
+    .ans-sec{margin:0 0 16px}
+    .ans-sec-title{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--accent-2);margin:0 0 6px}
+    .ans-main{font-size:1.08rem;font-weight:600;color:var(--text);margin:0;padding:12px 14px;background:rgba(15,18,32,.5);border-left:3px solid var(--accent-2);border-radius:8px}
+    .ans-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+    .ans-chip{padding:4px 10px;border-radius:999px;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.3);color:#a5f3fc;font-size:.78rem}
+    .ans-list{margin:0;padding-left:20px;color:var(--muted)}.ans-list li{margin-bottom:6px}.ans-list li strong{color:var(--text)}
+    .ans-line{margin:0;color:var(--text);font-size:.98rem}
+    .ans-step{margin:0;padding:12px 14px;background:rgba(52,211,153,.10);border-left:3px solid var(--ok);border-radius:8px;color:var(--text);font-size:.98rem}
+    .answer .note{margin-top:14px;color:var(--muted);font-size:.86rem;border-top:1px solid rgba(255,255,255,.08);padding-top:10px}
+    .feedback-row{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+    .feedback-row span{font-size:.88rem;color:var(--muted)}
+    .feedback-btn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:var(--text);padding:8px 14px;border-radius:10px;cursor:pointer;font-size:.9rem;min-height:36px}
+    .feedback-btn:hover{background:rgba(255,255,255,.12)}
+    .feedback-btn.chosen{background:rgba(52,211,153,.18);border-color:var(--ok);color:#a7f3d0}
+    .loader{display:none;align-items:center;gap:10px;color:var(--muted);font-size:.95rem;margin-top:14px}
+    .loader.visible{display:flex}
+    .dots{display:flex;gap:4px}.dots span{width:8px;height:8px;background:var(--accent-2);border-radius:50%;animation:dotPulse 1.2s ease-in-out infinite}
+    .dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+    @keyframes dotPulse{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+    .crisis{margin-top:18px;padding:18px 20px;border-radius:16px;background:rgba(248,113,113,.10);border:1px solid rgba(248,113,113,.40);display:none}
+    .crisis.visible{display:block}
+    .crisis h4{margin:0 0 8px;color:#fecaca;font-size:1.05rem}
+    .crisis p{margin:0 0 10px;color:var(--muted);font-size:.92rem}
+    .crisis .phones{display:flex;flex-wrap:wrap;gap:10px}
+    .crisis .phone-item{background:rgba(15,18,32,.7);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;font-size:.92rem}
+    .crisis .phone-item strong{color:#fff}
+    .history-section{background:rgba(23,26,46,.5);border-radius:22px;padding:28px;margin-top:40px}
+    .history-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+    .history-head h3{margin:0;font-size:1.2rem;display:flex;align-items:center;gap:10px}
+    .clear-history{background:transparent;border:1px solid rgba(248,113,113,.35);color:var(--err);padding:8px 14px;border-radius:10px;font-size:.85rem;cursor:pointer;min-height:36px}
+    .clear-history:hover{background:rgba(248,113,113,.10)}
+    .history-list{display:grid;gap:12px}
+    .history-item{background:rgba(15,18,32,.6);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:14px 16px;cursor:pointer;transition:border-color .2s}
+    .history-item:hover{border-color:rgba(124,92,255,.35)}
+    .history-item-date{font-size:.8rem;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .history-item-text{font-size:.92rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .history-item-ans{font-size:.85rem;color:var(--muted);margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;border-top:1px dashed rgba(255,255,255,.06);padding-top:6px}
+    .history-empty{text-align:center;color:var(--muted);padding:20px;font-size:.92rem}
+    .ethics{background:linear-gradient(180deg,rgba(124,92,255,.08),rgba(34,211,238,.05));border:1px solid rgba(124,92,255,.25);border-radius:22px;padding:28px}
+    .ethics ul{margin:0;padding-left:20px;color:var(--muted)}.ethics li{margin-bottom:8px}
+    .support{background:linear-gradient(135deg,rgba(34,211,238,.10),rgba(124,92,255,.12));border:1px solid rgba(34,211,238,.30);border-radius:22px;padding:30px 28px;max-width:760px;margin:0 auto;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+    .support h2{margin:0 0 10px;font-size:clamp(1.35rem,3vw,1.8rem)}
+    .support p{color:var(--muted);margin:0 auto 18px;max-width:620px}
+    .support .phone-box{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;background:rgba(15,18,32,.65);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 18px;margin:6px 0 14px}
+    .support .phone{font-size:1.25rem;font-weight:800;letter-spacing:.5px;color:#fff}
+    .support .copy-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;border:1px solid rgba(34,211,238,.5);background:rgba(34,211,238,.12);color:var(--text);font-weight:600;cursor:pointer;font-size:.95rem;min-height:44px}
+    .support .copy-btn:hover{background:rgba(34,211,238,.22);border-color:var(--accent-2)}
+    .support .copy-btn.copied{background:rgba(52,211,153,.2);border-color:var(--ok);color:#a7f3d0}
+    .support .notes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:.92rem;margin-bottom:18px}
+    .support .notes span{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:6px 12px}
+    .support .catalog-link{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2));padding:12px 20px;border-radius:12px;text-decoration:none}
+    .support .catalog-link:hover{opacity:.92;text-decoration:none}
+    .service{background:var(--bg-soft);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:28px}
+    .service .hint{margin-top:10px}
+    .service input[type=file]{margin-top:12px;color:var(--muted);font-size:.85rem}
+    .service img{max-width:100%;border-radius:12px;margin-top:12px;display:none;border:1px solid rgba(255,255,255,.1)}
+    footer{border-top:1px solid rgba(255,255,255,.06);padding:28px 0;color:var(--muted);font-size:.9rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+    .reveal.visible{opacity:1;transform:none}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1e2238;border:1px solid rgba(255,255,255,.12);color:var(--text);padding:12px 18px;border-radius:12px;font-size:.92rem;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+    .toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#sonnik">Перейти к форме</a>
+  <div class="stars-bg" id="starsBg" aria-hidden="true"></div>
+  <header>
+    <div class="container header-inner">
+      <div class="logo">
+        <img class="logo-img" src="favicon.ico" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
+        <div class="logo-fallback" style="display:none;" aria-hidden="true">🌙</div>
+        <span>Анти-ИИ Сонник</span>
+      </div>
+      <nav aria-label="Основная навигация">
+        <a href="#examples">Примеры</a><a href="#how">Как работает</a><a href="#sonnik">Рассказать сон</a><a href="#history">История</a><a href="#service">Копия</a><a href="#support">Поддержать</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <span class="badge">✨ Бесплатный социальный проект</span>
+            <h1>Напишите, что приснилось — <span class="grad">мы скажем, что это значит</span></h1>
+            <p class="lead">Вы описываете сон своими словами. Проект коротко и понятно отвечает, что этот сон может значить, и даёт один маленький шаг. Без нейросетей, анонимно и бесплатно.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#sonnik">🌙 Рассказать сон</a>
+              <a class="btn btn-ghost" href="#examples">Посмотреть примеры</a>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="moonGrad" cx="40%" cy="40%"><stop offset="0%" stop-color="#fff8e7"/><stop offset="60%" stop-color="#e0d4ff"/><stop offset="100%" stop-color="#7c5cff"/></radialGradient>
+                <radialGradient id="glowGrad" cx="50%" cy="50%"><stop offset="0%" stop-color="#22d3ee" stop-opacity="0.5"/><stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+                <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7c5cff" stop-opacity="0.4"/><stop offset="100%" stop-color="#22d3ee" stop-opacity="0.2"/></linearGradient>
+              </defs>
+              <circle cx="200" cy="180" r="160" fill="url(#glowGrad)" class="moon-glow"/>
+              <g fill="#fff" opacity="0.9"><circle cx="60" cy="80" r="2" class="float-slow"/><circle cx="340" cy="70" r="2.5" class="float-slow"/><circle cx="80" cy="300" r="1.8" class="float-slow"/><circle cx="330" cy="320" r="2" class="float-slow"/><circle cx="150" cy="50" r="1.5" class="float-slow"/><circle cx="280" cy="360" r="1.5" class="float-slow"/></g>
+              <g transform="translate(100,120)" class="float-slow"><path d="M0,-8 L0,8 M-8,0 L8,0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></g>
+              <g transform="translate(310,240)" class="float-slow"><path d="M0,-6 L0,6 M-6,0 L6,0" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></g>
+              <g class="cloud-drift" transform="translate(50,260)"><path d="M20,30 Q10,20 25,15 Q20,5 40,10 Q45,0 60,8 Q75,5 75,20 Q90,20 85,32 Q90,45 75,42 Q70,50 55,45 Q45,50 35,42 Q20,45 20,30 Z" fill="url(#cloudGrad)" stroke="#fff" stroke-opacity="0.3" stroke-width="1"/></g>
+              <g class="cloud-drift-2" transform="translate(250,300)"><path d="M20,25 Q15,15 25,12 Q30,5 45,10 Q55,5 65,12 Q75,15 72,25 Q80,30 70,35 Q70,42 58,40 Q50,45 40,40 Q25,42 22,32 Q12,32 20,25 Z" fill="url(#cloudGrad)" stroke="#fff" stroke-opacity="0.3" stroke-width="1"/></g>
+              <circle cx="200" cy="180" r="75" fill="url(#moonGrad)"/>
+              <circle cx="180" cy="160" r="8" fill="#b8a8ff" opacity="0.4"/><circle cx="215" cy="195" r="5" fill="#b8a8ff" opacity="0.35"/><circle cx="175" cy="200" r="4" fill="#b8a8ff" opacity="0.3"/><circle cx="220" cy="155" r="3" fill="#b8a8ff" opacity="0.3"/>
+              <g transform="translate(185,175)" stroke="#4a3a80" stroke-width="2" stroke-linecap="round" fill="none"><path d="M0,0 Q5,-3 10,0"/></g>
+              <g transform="translate(215,175)" stroke="#4a3a80" stroke-width="2" stroke-linecap="round" fill="none"><path d="M0,0 Q5,-3 10,0"/></g>
+              <path d="M190,195 Q200,202 210,195" stroke="#4a3a80" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <circle cx="175" cy="195" r="4" fill="#ff9ec7" opacity="0.5"/><circle cx="225" cy="195" r="4" fill="#ff9ec7" opacity="0.5"/>
+              <text x="270" y="130" fill="#fff" font-family="Georgia,serif" font-size="24" font-weight="bold" opacity="0.8">Z</text>
+              <text x="295" y="105" fill="#fff" font-family="Georgia,serif" font-size="18" font-weight="bold" opacity="0.6">z</text>
+              <text x="315" y="85" fill="#fff" font-family="Georgia,serif" font-size="14" font-weight="bold" opacity="0.4">z</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="examples">
+      <div class="container">
+        <h2 class="section-title">Как звучит толкование</h2>
+        <p class="section-sub">Несколько примеров: сон — и что он значит.</p>
+        <div class="examples">
+          <div class="example reveal"><div class="example-icon">🚂</div><div class="dream-text">Я опаздываю на поезд, бегу по платформе, а двери закрываются перед носом.</div><div class="meaning"><strong>Значение:</strong> страх не успеть в важный момент. <strong>Шаг:</strong> запишите одно дело, которое откладываете, и сделайте первый шаг сегодня.</div></div>
+          <div class="example reveal"><div class="example-icon">🔑</div><div class="dream-text">Я потерял ключи от дома и не могу попасть внутрь.</div><div class="meaning"><strong>Значение:</strong> не хватает ощущения «я дома» и безопасности. <strong>Шаг:</strong> наведите порядок в одном маленьком углу дома.</div></div>
+          <div class="example reveal"><div class="example-icon">🕊️</div><div class="dream-text">Я летаю над городом, но боюсь упасть.</div><div class="meaning"><strong>Значение:</strong> хотите свободы, но боитесь высоты нового. <strong>Шаг:</strong> сделайте одно маленькое действие, которое даёт ощущение свободы.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container">
+        <h2 class="section-title">Почему «анти-ИИ»</h2>
+        <p class="section-sub">Мы не против технологий — мы за бережный разговор о снах без генеративных моделей.</p>
+        <div class="grid">
+          <div class="card reveal"><div class="icon">🧠</div><h3>Без нейросетей</h3><p>Толкование строится на открытом словаре образов, который можно проверить и дополнить. Никакая генеративная модель не сочиняет ответ.</p></div>
+          <div class="card reveal"><div class="icon">💬</div><h3>Понятная логика</h3><p>Мы показываем, какие именно образы сработали в вашем сне — вы видите, из чего сложился ответ.</p></div>
+          <div class="card reveal"><div class="icon">🎭</div><h3>Без шаблонов</h3><p>Ответ собирается под конкретный текст: главный образ, эмоция, вопрос к себе и один маленький шаг.</p></div>
+          <div class="card reveal"><div class="icon">🔒</div><h3>Анонимность</h3><p>Сон хранится только в вашем браузере. Мы не отправляем его на сервер и не используем для обучения моделей.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Как это работает</h2>
+        <p class="section-sub">Три простых шага — и ваш сон получит понятную расшифровку.</p>
+        <div class="steps">
+          <div class="step reveal"><h3>Пишете, что приснилось</h3><p>Своими словами: сюжет, персонажи, эмоции, детали.</p></div>
+          <div class="step reveal"><h3>Получаете расшифровку</h3><p>Главный образ, значение простыми словами, эмоция и вопрос к себе.</p></div>
+          <div class="step reveal"><h3>Делаете маленький шаг</h3><p>Одно конкретное действие, которое можно сделать сегодня.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sonnik">
+      <div class="container">
+        <h2 class="section-title">Расскажите сон</h2>
+        <p class="section-sub">Напишите, что приснилось — мы скажем, что это значит, и дадим один маленький шаг.</p>
+        <div class="form-wrap">
+          <form id="dreamForm" novalidate>
+            <div class="field">
+              <label for="dream">Что вам приснилось?</label>
+              <div class="textarea-wrap">
+                <textarea id="dream" name="dream" placeholder="Опишите сон своими словами: сюжет, персонажи, эмоции, детали…" required minlength="10" maxlength="2000" aria-describedby="charCounter dreamHint"></textarea>
+                <div class="char-counter" id="charCounter" aria-live="polite">мин. 10 символов</div>
+              </div>
+              <div class="quick-tags" id="quickTags" role="group" aria-label="Быстрые подсказки">
+                <button type="button" class="quick-tag" data-text="я опоздал на поезд">🚂 опоздал</button>
+                <button type="button" class="quick-tag" data-text="я потерял ключи">🔑 потерял ключи</button>
+                <button type="button" class="quick-tag" data-text="я летаю над городом">🕊️ лечу</button>
+                <button type="button" class="quick-tag" data-text="за мной гонятся">🏃 погоня</button>
+                <button type="button" class="quick-tag" data-text="мне страшно">😨 страшно</button>
+                <button type="button" class="quick-tag" data-text="вижу воду, море, реку">🌊 вода</button>
+                <button type="button" class="quick-tag" data-text="вижу змею">🐍 змея</button>
+                <button type="button" class="quick-tag" data-text="выпали зубы">🦷 зубы</button>
+              </div>
+              <div class="hint" id="dreamHint">💡 Нажмите на подсказку или опишите сон подробнее — чем больше деталей, тем точнее ответ.</div>
+            </div>
+            <div class="field">
+              <label class="checkbox"><input type="checkbox" id="agree" name="agree" required /><span>Я понимаю, что это не медицинская и не психотерапевтическая помощь, а толкование сна по образам.</span></label>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;" id="submitBtn">🌙 Что это значит?</button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            <div class="loader" id="loader" aria-hidden="true"><div class="dots"><span></span><span></span><span></span></div><span>Задумался над вашим сном…</span></div>
+            <div class="crisis" id="crisisBox" role="alert">
+              <h4>💙 Похоже, вам сейчас тяжело</h4>
+              <p>Если сон связан с очень тяжёлыми переживаниями, пожалуйста, поговорите с живым человеком. Это важнее любого толкования.</p>
+              <div class="phones">
+                <div class="phone-item">📞 <strong>8-800-2000-122</strong> — детский телефон доверия</div>
+                <div class="phone-item">📞 <strong>8-800-100-49-94</strong> — психологическая помощь МЧС</div>
+                <div class="phone-item">📞 <strong>112</strong> — экстренные службы</div>
+              </div>
+            </div>
+            <div class="answer" id="answer" role="region" aria-labelledby="answerTitle">
+              <div class="answer-head">
+                <h3 id="answerTitle">🌙 Расшифровка сна <span class="answer-category" id="answerCategory"></span></h3>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button type="button" class="copy-answer" id="copyAnswer">📋 Копировать</button>
+                  <button type="button" class="copy-answer" id="shareAnswer">📤 Поделиться</button>
+                </div>
+              </div>
+              <div class="answer-body" id="answerBody"></div>
+              <div class="note" id="answerNote"></div>
+              <div class="feedback-row" id="feedbackRow">
+                <span>Помогло?</span>
+                <button type="button" class="feedback-btn" data-vote="up">👍 Да</button>
+                <button type="button" class="feedback-btn" data-vote="down">👎 Нет</button>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="history-section" id="history">
+          <div class="history-head"><h3>📖 История ваших снов</h3><button type="button" class="clear-history" id="clearHistory">🗑️ Очистить</button></div>
+          <div class="history-list" id="historyList"><div class="history-empty">Пока пусто — расскажите первый сон выше ☝️</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ethics">
+      <div class="container">
+        <div class="ethics reveal">
+          <h2 class="section-title" style="text-align:left;">Этические рамки</h2>
+          <ul>
+            <li>Не даём медицинских диагнозов и не пугаем.</li>
+            <li>Предупреждаем: толкование — не терапия.</li>
+            <li>Анонимность по умолчанию: сон хранится только в вашем браузере.</li>
+            <li>Не передаём сны третьим лицам и не используем для обучения моделей.</li>
+            <li>Если сон связан с кризисным состоянием — показываем телефоны помощи и не толкуем.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="service">
+      <div class="container">
+        <div class="service reveal">
+          <h2 class="section-title" style="text-align:left;">🧰 Портативная копия и картинки</h2>
+          <p class="section-sub" style="text-align:left;margin:0 0 16px;">Приложение — один файл и работает без сети: достаточно сохранить его. Здесь можно скачать портативную копию (без твоих снов и истории) и подготовить из favicon.ico картинки для соцпревью и установки.</p>
+          <div class="cta-row">
+            <button class="btn btn-primary" id="dlOffline" type="button">⬇️ Портативная копия (.html)</button>
+            <button class="btn btn-ghost" id="dlAssets" type="button">🖼️ Все 4 PNG</button>
+            <button class="btn btn-ghost mini" id="dlOg" type="button">og-image</button>
+            <button class="btn btn-ghost mini" id="dl180" type="button">180</button>
+            <button class="btn btn-ghost mini" id="dl192" type="button">192</button>
+            <button class="btn btn-ghost mini" id="dl512" type="button">512</button>
+            <button class="btn btn-ghost mini" id="prevOg" type="button">👁️ Предпросмотр</button>
+          </div>
+          <input type="file" id="assetFile" accept=".ico,.png,image/*" aria-label="Выбрать логотип, если favicon не загружается">
+          <p class="hint" id="assetMsg">Если favicon.ico не загружается (открыто как file://), выбери логотип вручную. Браузер может спросить разрешение на несколько загрузок — это нормально.</p>
+          <img id="ogPrev" alt="Предпросмотр og-image">
+        </div>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="container">
+        <div class="support reveal">
+          <h2>🤝 Поддержать проект 💙</h2>
+          <p>Приложение бесплатное. Было и останется.<br/>Если проект помог вам или вашим близким — можете поддержать разработку добровольным переводом.</p>
+          <div class="phone-box"><span class="phone">📱 8-920-227-56-76</span><button type="button" class="copy-btn" id="copyPhone" data-phone="8-920-227-56-76">📋 Копировать номер</button></div>
+          <div class="notes"><span>✅ Деньги придут мгновенно</span><span>Без комиссии</span><span>Безопасно</span></div>
+          <div>❤️ Спасибо за поддержку!</div>
+          <div style="margin-top:18px;"><a class="catalog-link" href="https://ancf-hue.github.io/" target="_blank" rel="noopener noreferrer">🌟 👉 Каталог бесплатных офлайн-приложений Anti-AI Shield</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year">2026</span> Анти-ИИ Сонник — бесплатный социальный проект.</div>
+      <div>Сделано людьми для людей 🌙</div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function(){
+    'use strict';
+    document.getElementById('year').textContent = new Date().getFullYear();
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    (function(){ if(reduceMotion) return; var bg=document.getElementById('starsBg'); for(var i=0;i<60;i++){var s=document.createElement('div');s.className='star';var z=Math.random()*2+1;s.style.width=z+'px';s.style.height=z+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';s.style.animationDuration=(Math.random()*3+2)+'s';bg.appendChild(s);} })();
+    var revealEls=document.querySelectorAll('.reveal');
+    if('IntersectionObserver' in window && !reduceMotion){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:.12});revealEls.forEach(function(el){io.observe(el);});}else{revealEls.forEach(function(el){el.classList.add('visible');});}
+
+    function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+    function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('visible');clearTimeout(t._timer);t._timer=setTimeout(function(){t.classList.remove('visible');},2200);}
+    async function copyToClipboard(text,btn){try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);}else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}if(btn){var o=btn.textContent,c=btn.className;btn.textContent='✅ Скопировано';btn.classList.add('copied');setTimeout(function(){btn.textContent=o;btn.className=c;},2000);}toast('Скопировано');}catch(e){toast('Не удалось скопировать');}}
+    function download(name,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
+    document.getElementById('copyPhone').addEventListener('click',function(){copyToClipboard(this.dataset.phone,this);});
+
+    var dreamEl=document.getElementById('dream'),counterEl=document.getElementById('charCounter');
+    function updateCounter(){var l=dreamEl.value.length;if(l===0){counterEl.textContent='мин. 10 символов';counterEl.className='char-counter';}else if(l<10){counterEl.textContent=l+' / 10 минимум';counterEl.className='char-counter warn';}else if(l<=2000){counterEl.textContent=l+' символов ✓';counterEl.className='char-counter ok';}else{counterEl.textContent=l+' / 2000 максимум';counterEl.className='char-counter err';}}
+    dreamEl.addEventListener('input',updateCounter);
+    document.querySelectorAll('.quick-tag').forEach(function(tag){tag.addEventListener('click',function(){var x=tag.dataset.text;var cur=dreamEl.value.trim();if(!cur){dreamEl.value='Мне снилось: '+x+'.';}else if(cur.indexOf(x)===-1){dreamEl.value=cur.replace(/[.]?\s*$/,'')+'. '+x+'.';}updateCounter();dreamEl.focus();var len=dreamEl.value.length;dreamEl.setSelectionRange(len,len);});});
+
+    var CRISIS_WORDS=['суицид','самоубийств','убить себя','покончить с собой','не хочу жить','не хочется жить','резать себя','порезать себя','самоповреждение','навредить себе','умереть хочу','хочу умереть'];
+    function isCrisis(text){var low=text.toLowerCase();for(var i=0;i<CRISIS_WORDS.length;i++){if(low.indexOf(CRISIS_WORDS[i])!==-1)return true;}return false;}
+
+    var DREAM_KEYS=[
+      {cat:'Семья',words:['мама','мать'],short:'Мама — про заботу, поддержку и внутреннюю опору.',detail:'Где сейчас вам не хватает тепла или защиты?'},
+      {cat:'Семья',words:['папа','отец'],short:'Отец — про авторитет, защиту и границы.',detail:'Где сейчас вам нужна опора или ясные правила?'},
+      {cat:'Семья',words:['бабушка','дедушка'],short:'Бабушка и дедушка — про корни, память и поддержку рода.',detail:'Что из прошлого помогает вам сейчас?'},
+      {cat:'Семья',words:['родители','семья','родные'],short:'Семья — про принадлежность и поддержку.',detail:'Как вы чувствуете себя внутри семьи сейчас?'},
+      {cat:'Семья',words:['брат','сестра'],short:'Брат или сестра — про близость, соперничество или поддержку.',detail:'Какие чувства вызывал этот человек?'},
+      {cat:'Семья',words:['сын','дочь','ребёнок','дети','младенец'],short:'Ребёнок — про новое начало, уязвимость или заботу.',detail:'Что в вашей жизни сейчас требует внимания и защиты?'},
+      {cat:'Семья',words:['беременность','беременна'],short:'Беременность — про вынашивание идеи или перемен.',detail:'Что новое зреет в вашей жизни?'},
+      {cat:'Отношения',words:['муж','жена','супруг','супруга'],short:'Супруг — про близость, обязательства и быт.',detail:'Как вы чувствуете себя в отношениях сейчас?'},
+      {cat:'Отношения',words:['бывший','бывшая'],short:'Бывший партнёр — про незакрытые чувства или сравнение с прошлым.',detail:'Что из прошлого всё ещё влияет на вас?'},
+      {cat:'Отношения',words:['любовь','любимый','любимая','влюблён'],short:'Любовь — про близость и принятие.',detail:'Чего больше: желания тепла или страха уязвимости?'},
+      {cat:'Отношения',words:['поцелуй','целовать'],short:'Поцелуй — про близость и признание.',detail:'С кем или с чем связано это чувство?'},
+      {cat:'Люди',words:['друг','подруга','друзья'],short:'Друг — про поддержку и доверие.',detail:'Кто из окружения даёт вам опору?'},
+      {cat:'Люди',words:['враг','соперник','конкурент'],short:'Враг или соперник — про напряжение и конкуренцию.',detail:'Где сейчас вы чувствуете давление или борьбу?'},
+      {cat:'Люди',words:['незнакомец','незнакомка','чужой'],short:'Незнакомец — про неизвестную часть себя или новую возможность.',detail:'Что нового входит в вашу жизнь?'},
+      {cat:'Люди',words:['толпа','люди','общество'],short:'Толпа — про социальное давление или желание быть частью.',detail:'Где вы чувствуете себя среди людей, а где один?'},
+      {cat:'Состояние',words:['одиночество','один','пустота'],short:'Одиночество — про нехватку поддержки или потребность в тишине.',detail:'Чего именно сейчас не хватает: компании или покоя?'},
+      {cat:'Эмоции',words:['плач','слёзы'],short:'Слёзы — про выход эмоций и облегчение.',detail:'Какое накопленное напряжение просит выхода?'},
+      {cat:'Эмоции',words:['смех','смеяться','радость'],short:'Смех и радость — про облегчение и внутренний подъём.',detail:'Что помогает вам чувствовать себя живым?'},
+      {cat:'Отношения',words:['ссора','конфликт','ругаться'],short:'Ссора — про напряжение и невысказанное.',detail:'Какой конфликт вы сейчас избегаете?'},
+      {cat:'Животные',words:['кошка','кот','котёнок'],short:'Кошка — про независимость и чуткость.',detail:'Где сейчас вам нужна свобода или мягкость?'},
+      {cat:'Животные',words:['собака','пёс','щенок'],short:'Собака — про верность и защиту.',detail:'Есть ли рядом надёжный друг, или вам его не хватает?'},
+      {cat:'Животные',words:['лошадь','конь'],short:'Лошадь — про силу, движение и свободу.',detail:'Куда вас ведёт желание двигаться дальше?'},
+      {cat:'Животные',words:['птица','птицы'],short:'Птица — про свободу и новости.',detail:'Что помогает вам чувствовать подъём?'},
+      {cat:'Животные',words:['рыба','рыбы'],short:'Рыба — про глубину чувств и ресурсы.',detail:'Что скрыто под поверхностью?'},
+      {cat:'Животные',words:['змея','змеи'],short:'Змея — про мудрость или опасность.',detail:'Какое чувство она вызывала: страх или уважение?'},
+      {cat:'Животные',words:['паук','паутина'],short:'Паук — про контроль или ловушку.',detail:'Где вы чувствуете себя в сети обстоятельств?'},
+      {cat:'Животные',words:['медведь'],short:'Медведь — про силу и защиту.',detail:'Что для вас ваша внутренняя мощь?'},
+      {cat:'Животные',words:['волк'],short:'Волк — про независимость и инстинкты.',detail:'Где сейчас вам нужно доверять себе?'},
+      {cat:'Животные',words:['лиса'],short:'Лиса — про хитрость и осторожность.',detail:'Где сейчас нужна смекалка?'},
+      {cat:'Животные',words:['заяц','кролик'],short:'Заяц — про осторожность и скорость.',detail:'От чего вы сейчас убегаете?'},
+      {cat:'Животные',words:['тигр','лев'],short:'Тигр или лев — про силу и власть.',detail:'Где вы чувствуете свою силу или страх перед чужой?'},
+      {cat:'Животные',words:['слон'],short:'Слон — про память и устойчивость.',detail:'Что из прошлого даёт вам устойчивость?'},
+      {cat:'Животные',words:['обезьяна'],short:'Обезьяна — про игривость и подражание.',detail:'Что вы перенимаете у других?'},
+      {cat:'Животные',words:['корова','бык'],short:'Корова или бык — про ресурсы и упорство.',detail:'Что даёт вам устойчивость?'},
+      {cat:'Животные',words:['свинья'],short:'Свинья — про изобилие или неопрятность.',detail:'Где сейчас избыток или хаос?'},
+      {cat:'Животные',words:['курица','петух'],short:'Курица или петух — про быт и громкость.',detail:'Что требует внимания в повседневности?'},
+      {cat:'Животные',words:['орёл','ястреб'],short:'Орёл — про взгляд сверху и свободу.',detail:'Что видно с высоты?'},
+      {cat:'Животные',words:['сова'],short:'Сова — про мудрость и ночные мысли.',detail:'Что приходит к вам в тишине?'},
+      {cat:'Животные',words:['бабочка'],short:'Бабочка — про перемены и лёгкость.',detail:'Что в вас сейчас меняется?'},
+      {cat:'Животные',words:['жук','насекомое','муха'],short:'Насекомое — про мелочи, которые раздражают.',detail:'Что сейчас отвлекает?'},
+      {cat:'Животные',words:['червь','червяк'],short:'Червь — про сомнения и копание в себе.',detail:'Что подтачивает вашу уверенность?'},
+      {cat:'Природа',words:['вода','море','река','озеро','тону','плаваю','волна'],short:'Вода — про эмоции: спокойная к ровному состоянию, бурная к переизбытку чувств.',detail:'Какая была вода: спокойная или бурная?'},
+      {cat:'Природа',words:['огонь','пожар','пламя','горит'],short:'Огонь — про энергию и трансформацию.',detail:'Что в жизни сейчас «горит»?'},
+      {cat:'Природа',words:['земля','почва','грязь'],short:'Земля — про опору и заземление.',detail:'Где сейчас не хватает устойчивости?'},
+      {cat:'Природа',words:['воздух','ветер'],short:'Ветер — про перемены и свободу.',detail:'Куда дует ваше желание двигаться?'},
+      {cat:'Природа',words:['лес','дерево','деревья','чаща'],short:'Лес — про неизвестность и поиск выхода.',detail:'Что помогает видеть следующий шаг?'},
+      {cat:'Природа',words:['гора','горы','вершина'],short:'Гора — про цель и преодоление.',detail:'Какой подъём сейчас перед вами?'},
+      {cat:'Природа',words:['поле','луг','трава'],short:'Поле — про простор и возможности.',detail:'Что открывается перед вами?'},
+      {cat:'Природа',words:['цветок','цветы','роза'],short:'Цветы — про красоту и чувства.',detail:'Что сейчас расцветает в вашей жизни?'},
+      {cat:'Природа',words:['солнце','рассвет','закат'],short:'Солнце — про энергию и ясность.',detail:'Что даёт вам свет?'},
+      {cat:'Природа',words:['луна','месяц'],short:'Луна — про интуицию и циклы.',detail:'Что приходит в тишине?'},
+      {cat:'Природа',words:['звезда','звёзды','небо'],short:'Звёзды — про надежду и ориентир.',detail:'Что помогает вам чувствовать подъём?'},
+      {cat:'Природа',words:['облако','облака','туча'],short:'Облака — про переменчивость настроения.',detail:'Что сейчас закрывает ясность?'},
+      {cat:'Природа',words:['дождь','ливень'],short:'Дождь — про очищение и эмоции.',detail:'Что просит выхода?'},
+      {cat:'Природа',words:['снег','мороз','лёд'],short:'Снег и лёд — про паузу и заморозку чувств.',detail:'Что сейчас застыло?'},
+      {cat:'Природа',words:['гроза','молния','гром'],short:'Гроза — про напряжение, которое просит выхода.',detail:'Где сейчас накопилось?'},
+      {cat:'Природа',words:['радуга'],short:'Радуга — про надежду и примирение.',detail:'Что помогает видеть свет?'},
+      {cat:'Природа',words:['туман','дымка'],short:'Туман — про неопределённость.',detail:'Какой следующий шаг возможен даже в тумане?'},
+      {cat:'Природа',words:['пустыня','песок'],short:'Пустыня — про нехватку ресурсов и одиночество.',detail:'Где сейчас нужна поддержка?'},
+      {cat:'Природа',words:['болото','трясина'],short:'Болото — про застой и застревание.',detail:'Что держит вас на месте?'},
+      {cat:'Природа',words:['пещера','дыра','яма'],short:'Пещера или яма — про страх и укрытие.',detail:'Что вы прячете или чего боитесь?'},
+      {cat:'Природа',words:['вулкан','извержение'],short:'Вулкан — про подавленные эмоции.',detail:'Что просит выхода?'},
+      {cat:'Дом',words:['дом','квартира','комната','коридор','стены'],short:'Дом — про внутреннее пространство и безопасность.',detail:'Что в доме отражает то, что внутри вас?'},
+      {cat:'Дом',words:['кухня','стол','еда','чай','кофе'],short:'Кухня и еда — про заботу и насыщение.',detail:'Чего сейчас не хватает?'},
+      {cat:'Дом',words:['спальня','кровать'],short:'Спальня — про отдых и близость.',detail:'Где сейчас не хватает покоя?'},
+      {cat:'Дом',words:['ванная','душ'],short:'Ванная — про очищение и восстановление.',detail:'Что пора отпустить?'},
+      {cat:'Дом',words:['окно','дверь','замок'],short:'Окно и дверь — про возможности и границы.',detail:'Что сейчас открыто или закрыто?'},
+      {cat:'Дом',words:['лестница','ступени','поднимаюсь','спускаюсь'],short:'Лестница — про движение вверх или вниз.',detail:'Куда вы поднимаетесь или спускаетесь?'},
+      {cat:'Дом',words:['крыша','чердак','подвал'],short:'Крыша или подвал — про верхние и нижние этажи психики.',detail:'Что скрыто?'},
+      {cat:'Дом',words:['мебель','шкаф','полка'],short:'Мебель — про порядок и обустроенность.',detail:'Что требует порядка?'},
+      {cat:'Дом',words:['зеркало','отражение','двойник'],short:'Зеркало — про самооценку.',detail:'Нравится ли вам то, что вы видите?'},
+      {cat:'Дом',words:['ремонт','стройка','разруха'],short:'Ремонт — про перемены и обновление.',detail:'Что сейчас перестраивается?'},
+      {cat:'Дом',words:['мусор','беспорядок'],short:'Мусор — про накопленное лишнее.',detail:'Что пора убрать из жизни?'},
+      {cat:'Путь',words:['машина','автомобиль','еду'],short:'Машина — про управление жизнью.',detail:'Где не хватает контроля?'},
+      {cat:'Путь',words:['поезд','платформа','опаздываю','опоздал'],short:'Поезд и опоздание — про страх не успеть.',detail:'Что для вас действительно важно успеть?'},
+      {cat:'Путь',words:['самолёт','лететь','летаю','лечу'],short:'Полёт — про масштаб, свободу и перемены.',detail:'Куда вы движетесь?'},
+      {cat:'Путь',words:['корабль','лодка','парус'],short:'Корабль — про путь по эмоциям.',detail:'Куда несёт вас течение?'},
+      {cat:'Путь',words:['велосипед','мотоцикл'],short:'Велосипед — про баланс и усилие.',detail:'Где нужна устойчивость?'},
+      {cat:'Путь',words:['автобус','трамвай','метро'],short:'Общественный транспорт — про общий путь.',detail:'Куда вы едете вместе со всеми?'},
+      {cat:'Путь',words:['дорога','трасса','шоссе'],short:'Дорога — про жизненный путь.',detail:'Куда вы идёте?'},
+      {cat:'Путь',words:['мост','переход','переправа'],short:'Мост — про переход между этапами.',detail:'Какой переход сейчас происходит?'},
+      {cat:'Путь',words:['перекрёсток','развилка'],short:'Перекрёсток — про выбор.',detail:'Какое решение сейчас перед вами?'},
+      {cat:'Путь',words:['пробка','затор'],short:'Пробка — про задержку и раздражение.',detail:'Что тормозит движение?'},
+      {cat:'Сюжет',words:['погоня','преследуют','убегаю','догоняют','гонятся'],short:'Погоня — про избегание.',detail:'От чего вы убегаете в жизни?'},
+      {cat:'Сюжет',words:['падаю','падение','упал','упасть','рушусь'],short:'Падение — про потерю контроля и нехватку опоры.',detail:'Где сейчас не хватает устойчивости?'},
+      {cat:'Сюжет',words:['драка','борьба'],short:'Драка — про конфликт и напряжение.',detail:'Где сейчас есть борьба?'},
+      {cat:'Работа',words:['работа','начальник','офис','коллеги'],short:'Работа — про ответственность и оценку.',detail:'Где сейчас давление ожиданий?'},
+      {cat:'Работа',words:['экзамен','контрольная','школа','универ','билет'],short:'Экзамен — про проверку и страх не соответствовать.',detail:'Где вы себя оцениваете?'},
+      {cat:'Работа',words:['учитель','урок','доска'],short:'Учитель — про наставление и оценку.',detail:'Чьи слова сейчас для вас важны?'},
+      {cat:'Здоровье',words:['врач','больница','болезнь','лекарство'],short:'Врач и больница — про заботу о себе.',detail:'Какое внимание к себе вы откладываете?'},
+      {cat:'Сюжет',words:['суд','судья','приговор'],short:'Суд — про оценку и страх осуждения.',detail:'Где вы себя судите?'},
+      {cat:'Сюжет',words:['полиция','арест','тюрьма'],short:'Полиция — про ограничения и вину.',detail:'Где вы чувствуете себя несвободным?'},
+      {cat:'Отношения',words:['свадьба','жених','невеста','замуж','брак'],short:'Свадьба — про союз и обязательства.',detail:'Чего больше: желания близости или страха обязательств?'},
+      {cat:'Сюжет',words:['похороны','смерть','умер','гроб'],short:'Смерть во сне — про завершение этапа, а не предсказание.',detail:'Что старое пора отпустить?'},
+      {cat:'Семья',words:['рождение','рожать','роды'],short:'Рождение — про новое начало.',detail:'Что новое появляется в вашей жизни?'},
+      {cat:'События',words:['праздник','день рождения','торт'],short:'Праздник — про радость и признание.',detail:'Что помогает чувствовать себя живым?'},
+      {cat:'События',words:['танцы','танцевать'],short:'Танец — про свободу и выражение чувств.',detail:'Где не хватает лёгкости?'},
+      {cat:'События',words:['пение','петь','музыка'],short:'Музыка — про настроение и выражение.',detail:'Что звучит внутри вас?'},
+      {cat:'События',words:['спорт','бег','игра'],short:'Спорт — про усилие и соревнование.',detail:'Где вы сейчас соревнуетесь?'},
+      {cat:'Эмоции',words:['страх','боюсь','тревога','страшно'],short:'Страх — про то, что требует внимания.',detail:'Что именно пугает и насколько это реально?'},
+      {cat:'Эмоции',words:['стыд','нагота','голый','раздет'],short:'Стыд — про уязвимость и страх разоблачения.',detail:'Что вы боитесь показать миру?'},
+      {cat:'Эмоции',words:['гнев','злость','ярость'],short:'Гнев — про нарушенные границы.',detail:'Где нужно сказать «нет»?'},
+      {cat:'Эмоции',words:['грусть','печаль','тоска'],short:'Грусть — про потерю или потребность в поддержке.',detail:'Чего сейчас не хватает?'},
+      {cat:'Эмоции',words:['удивление','шок'],short:'Удивление — про неожиданное открытие.',detail:'Что нового вы замечаете?'},
+      {cat:'Эмоции',words:['облегчение','спокойствие','тишина'],short:'Спокойствие — про восстановление.',detail:'Что помогает вам расслабиться?'},
+      {cat:'Эмоции',words:['замешательство','растерянность','потерялся'],short:'Растерянность — про неопределённость.',detail:'Какой следующий шаг возможен?'},
+      {cat:'Предметы',words:['деньги','богатство','золото','кошелёк','монета'],short:'Деньги — про ценность и ресурсы.',detail:'Что для вас сейчас главная ценность?'},
+      {cat:'Предметы',words:['телефон','звонок','смс','сообщение'],short:'Телефон — про связь и общение.',detail:'С кем вы хотите связаться, но откладываете?'},
+      {cat:'Предметы',words:['книга','письмо','записка','текст'],short:'Книга или письмо — про знание и послание.',detail:'Что вы хотите сказать или понять?'},
+      {cat:'Предметы',words:['карта','компас','путеводитель'],short:'Карта — про ориентир.',detail:'Куда вы держите путь?'},
+      {cat:'Предметы',words:['чемодан','багаж','рюкзак'],short:'Чемодан — про перемены и сборы.',detail:'Что вы берёте с собой?'},
+      {cat:'Предметы',words:['подарок','сюрприз'],short:'Подарок — про внимание и неожиданность.',detail:'Что вы получаете или дарите?'},
+      {cat:'Предметы',words:['кольцо','кольца'],short:'Кольцо — про обязательства и цикл.',detail:'Что замыкается в вашей жизни?'},
+      {cat:'Предметы',words:['свеча','фонарь','свет'],short:'Свет — про ясность и надежду.',detail:'Что освещает ваш путь?'},
+      {cat:'Предметы',words:['нож','меч','оружие'],short:'Оружие — про защиту или угрозу.',detail:'Где сейчас нужна защита?'},
+      {cat:'Предметы',words:['ключ','ключи'],short:'Ключи — про доступ к себе и безопасность.',detail:'В какой сфере вы не чувствуете себя «дома»?'},
+      {cat:'Предметы',words:['часы','время'],short:'Часы — про время и темп.',detail:'Где вы чувствуете, что время уходит?'},
+      {cat:'Еда',words:['ужин','обед','завтрак'],short:'Еда — про насыщение и заботу.',detail:'Чего сейчас не хватает?'},
+      {cat:'Еда',words:['хлеб','пирог','торт'],short:'Хлеб или пирог — про достаток и радость.',detail:'Что вы делите с другими?'},
+      {cat:'Еда',words:['пить','жажда'],short:'Жажда — про потребность в очищении и эмоциях.',detail:'Что вы хотите «впитать» из жизни?'},
+      {cat:'Еда',words:['вино','алкоголь','пьяный'],short:'Алкоголь — про расслабление или уход от реальности.',detail:'Что вы хотите заглушить или отпустить?'},
+      {cat:'Еда',words:['яблоко','фрукт','ягода'],short:'Фрукты — про здоровье и удовольствие.',detail:'Что приносит вам радость?'},
+      {cat:'Еда',words:['мясо'],short:'Мясо — про силу и ресурсы.',detail:'Что даёт вам энергию?'},
+      {cat:'Одежда',words:['одежда','платье','костюм'],short:'Одежда — про роль и самопрезентацию.',detail:'Какую роль вы сейчас играете?'},
+      {cat:'Одежда',words:['обувь','туфли','ботинки'],short:'Обувь — про путь и опору.',detail:'Насколько уверенно вы стоите на ногах?'},
+      {cat:'Одежда',words:['шляпа','шапка','маска'],short:'Шляпа или маска — про защиту и роль.',detail:'Что вы скрываете?'},
+      {cat:'Одежда',words:['украшение','серьги','бусы'],short:'Украшения — про ценность и внимание.',detail:'Что для вас важно показать?'},
+      {cat:'Одежда',words:['волосы','стрижка','причёска'],short:'Волосы — про силу и образ.',detail:'Что вы хотите изменить в себе?'},
+      {cat:'Тело',words:['рука','руки'],short:'Руки — про действие и помощь.',detail:'Что вы делаете или от чего отказываетесь?'},
+      {cat:'Тело',words:['нога','ноги','идти'],short:'Ноги — про опору и движение.',detail:'Куда вы идёте?'},
+      {cat:'Тело',words:['глаз','глаза','зрение'],short:'Глаза — про видение и ясность.',detail:'Что вы не хотите видеть?'},
+      {cat:'Тело',words:['сердце'],short:'Сердце — про чувства и привязанность.',detail:'Что для вас сейчас важно?'},
+      {cat:'Тело',words:['зубы','зуб','крошится'],short:'Зубы — часто связывают с тревогой и напряжением в периоды стресса.',detail:'Какой стресс вы сейчас несёте?'},
+      {cat:'Тело',words:['кровь','рана','боль','травма'],short:'Кровь и боль — про уязвимость и сильные переживания.',detail:'Как вы можете позаботиться о себе?'},
+      {cat:'Духовное',words:['ангел','бог','молитва','храм'],short:'Ангел или храм — про поддержку и веру.',detail:'Что даёт вам надежду?'},
+      {cat:'Духовное',words:['дьявол','демон','чёрт'],short:'Дьявол — про страх и внутренние конфликты.',detail:'Что вас пугает?'},
+      {cat:'Духовное',words:['магия','волшебство','заклинание'],short:'Магия — про желание изменить реальность.',detail:'Что вы хотите изменить?'},
+      {cat:'Духовное',words:['призрак','дух','тень'],short:'Призрак — про прошлое или страх.',detail:'Что из прошлого всё ещё с вами?'},
+      {cat:'Духовное',words:['крест','икона'],short:'Религиозный символ — про веру и защиту.',detail:'Что даёт вам опору?'},
+      {cat:'Космос',words:['космос','планета'],short:'Космос — про масштаб и неизвестность.',detail:'Что открывается перед вами?'},
+      {cat:'Космос',words:['инопланетянин','нло','пришелец'],short:'Пришелец — про страх перед неизвестным.',detail:'Что новое входит в вашу жизнь?'},
+      {cat:'Космос',words:['робот','искусственный интеллект'],short:'Робот — про контроль и бездушие.',detail:'Где не хватает человеческого?'},
+      {cat:'Космос',words:['будущее','фантастика'],short:'Будущее — про планы и тревоги.',detail:'Что вы хотите построить?'},
+      {cat:'Катастрофы',words:['война','солдат','армия'],short:'Война — про конфликт и напряжение.',detail:'Где сейчас борьба?'},
+      {cat:'Катастрофы',words:['катастрофа','землетрясение','наводнение'],short:'Катастрофа — про сильные перемены и страх потери контроля.',detail:'Что вы можете контролировать?'},
+      {cat:'Катастрофы',words:['авария'],short:'Авария — про страх потери контроля.',detail:'Где не хватает устойчивости?'},
+      {cat:'Путешествия',words:['путешествие','поездка','отпуск'],short:'Путешествие — про перемены и новые впечатления.',detail:'Куда вы хотите двигаться?'},
+      {cat:'Путешествия',words:['сборы','аэропорт'],short:'Сборы — про подготовку к переменам.',detail:'Что вы берёте с собой?'},
+      {cat:'Путешествия',words:['гостиница','отель'],short:'Гостиница — про временное состояние.',detail:'Где вы сейчас не дома?'},
+      {cat:'Символы',words:['число','цифра','номер'],short:'Число — про порядок и этап.',detail:'Что запомнившееся число значит для вас?'},
+      {cat:'Символы',words:['красный','цвет'],short:'Цвет — про настроение и энергию.',detail:'Какой цвет запомнился и что он вызывает?'},
+      {cat:'Символы',words:['чёрный','тьма','темнота'],short:'Темнота — про неизвестность и страх.',detail:'Что скрыто?'},
+      {cat:'Символы',words:['белый'],short:'Белый — про чистоту и начало.',detail:'Что начинается?'},
+      {cat:'Особенности',words:['повторяется','снова','каждый раз'],short:'Повторяющийся сон — про незакрытый вопрос.',detail:'Что никак не решается?'},
+      {cat:'Особенности',words:['осознанный сон','понял что сплю'],short:'Осознанный сон — про контроль и внимание.',detail:'Что вы хотите изменить?'},
+      {cat:'Особенности',words:['кошмар','ужас','страшный сон'],short:'Кошмар — про сильное напряжение.',detail:'Как снизить нагрузку сегодня?'},
+      {cat:'Особенности',words:['сон во сне','проснулся во сне'],short:'Сон во сне — про многослойность переживаний.',detail:'Что вы откладываете?'},
+      {cat:'Свобода',words:['свобода','крылья'],short:'Свобода — про желание вырваться.',detail:'Что вас сейчас держит?'},
+      {cat:'Решения',words:['выбор','решение'],short:'Выбор — про ответственность.',detail:'Какое решение сейчас перед вами?'},
+      {cat:'Потери',words:['потеря','пропажа','потерял'],short:'Потеря — про страх утраты.',detail:'Что вы боитесь потерять?'},
+      {cat:'Находки',words:['находка','нашёл','клад'],short:'Находка — про новые возможности.',detail:'Что вы находите?'},
+      {cat:'Ожидание',words:['ожидание','ждать','очередь'],short:'Ожидание — про терпение и тревогу.',detail:'Чего вы ждёте?'},
+      {cat:'Тайны',words:['секрет','тайна','скрываю'],short:'Тайна — про то, что вы не говорите.',detail:'Что хочется раскрыть?'},
+      {cat:'Прощение',words:['прощение','простить','извинение'],short:'Прощение — про облегчение.',detail:'Что пора отпустить?'},
+      {cat:'Благодарность',words:['благодарность','спасибо'],short:'Благодарность — про тепло и признание.',detail:'Что для вас ценно?'}
+    ];
+
+    var COMBINATIONS=[
+      {words:['лечу','страшно'],short:'Полёт со страхом — вы хотите свободы и перемен, но боитесь высоты нового. Это нормальный страх роста.'},
+      {words:['летаю','страшно'],short:'Полёт со страхом — вы хотите свободы и перемен, но боитесь высоты нового. Это нормальный страх роста.'},
+      {words:['лечу','боюсь'],short:'Полёт со страхом падения — вы уже высоко, но боитесь потерять достигнутое. Дело в неуверенности, а не в реальной угрозе.'},
+      {words:['опоздал','поезд'],short:'Опоздание на поезд — страх упущенного времени. Спросите себя: что для вас действительно важно успеть?'},
+      {words:['опаздываю','поезд'],short:'Опоздание на поезд — страх упущенного времени. Спросите себя: что для вас действительно важно успеть?'},
+      {words:['потерял','ключи'],short:'Потеря ключей — про потерю доступа к себе и ощущения «я дома». Подумайте, в какой сфере жизни вам сейчас не хватает безопасности.'},
+      {words:['выпал','зубы'],short:'Выпавшие зубы — часто связывают с тревогой о внешнем виде или потере контроля. Такой сон часто снится в периоды сильного стресса — это сигнал позаботиться о себе.'},
+      {words:['гонятся'],short:'Погоня — про то, от чего вы убегаете в жизни. Остановитесь и назовите: что именно вас преследует?'},
+      {words:['вода','тону'],short:'Тонуть в воде — эмоциональное перенапряжение. Вы чувствуете, что захлёстывает, и нуждаетесь в паузе.'},
+      {words:['умер'],short:'Смерть во сне — не предсказание, а образ завершения этапа. Это приглашение отпустить старое.'},
+      {words:['экзамен','не готов'],short:'Экзамен без подготовки — страх оценки. Где сейчас вы чувствуете, что не готовы?'},
+      {words:['голый'],short:'Быть голым среди людей — страх разоблачения. Подумайте, что вы боитесь показать миру. Быть неидеальным — нормально.'}
+    ];
+
+    var CAT_STEP={
+      'Семья':'Напишите или позвоните близкому человеку — просто скажите, что он вам важен.',
+      'Отношения':'Сформулируйте одно чувство к партнёру и скажите его вслух или запишите.',
+      'Люди':'Подумайте, кто из окружения даёт вам опору, и проведите с ним время.',
+      'Эмоции':'Дайте эмоции выход: запишите её в трёх предложениях или проговорите вслух.',
+      'Животные':'Запишите, какое качество животного вам сейчас нужно (смелость, мягкость, свобода), и проявите его в одном деле.',
+      'Природа':'Побудьте 10 минут на воздухе или у воды — это помогает вернуть опору.',
+      'Дом':'Наведите порядок в одном маленьком углу дома — это даёт чувство контроля.',
+      'Путь':'Запишите один следующий шаг к цели и сделайте его сегодня.',
+      'Сюжет':'Назовите вслух то, от чего вы убегаете, и решите, готовы ли встретиться с этим.',
+      'Работа':'Определите одну задачу, которая давит, и разбейте её на два маленьких шага.',
+      'Здоровье':'Запланируйте отдых, а если тревога о здоровье сильна — консультацию врача.',
+      'Тело':'Сделайте короткую разминку или прогулку — телу нужно движение.',
+      'Предметы':'Запишите, что для вас сейчас главная ценность, и защитите её.',
+      'Еда':'Позаботьтесь о себе: тёплая еда, вода, отдых.',
+      'Одежда':'Подумайте, какую роль вы играете, и разрешите себе быть собой хотя бы в одном деле.',
+      'Духовное':'Найдите минуту тишины и подумайте, что даёт вам надежду.',
+      'Космос':'Запишите одну новую идею, которая входит в вашу жизнь.',
+      'Катастрофы':'Снизьте нагрузку сегодня и выпишите, что вы можете контролировать, а что нет.',
+      'Путешествия':'Спланируйте маленькую перемену в рутине.',
+      'Символы':'Запишите запомнившийся цвет или число и вашу ассоциацию с ним.',
+      'Особенности':'Если сон повторяется, запишите его и отметьте, что в жизни никак не решается.',
+      'Свобода':'Сделайте одно маленькое действие, которое даёт ощущение свободы.',
+      'Решения':'Выпишите два варианта решения и плюсы каждого.',
+      'Потери':'Запишите, что вы боитесь потерять, и что ценного уже есть.',
+      'Находки':'Зафиксируйте новую возможность и сделайте к ней первый шаг.',
+      'Ожидание':'Определите, что вы ждёте, и что можно сделать, не дожидаясь.',
+      'Тайны':'Решите, готовы ли вы приоткрыть то, что скрываете, хотя бы одному человеку.',
+      'Прощение':'Напишите письмо-прощение (можно не отправлять).',
+      'Благодарность':'Запишите три вещи, за которые вы благодарны сегодня.',
+      'События':'Позвольте себе маленькую радость сегодня.',
+      'Состояние':'Побудьте в тишине или, наоборот, найдите компанию — по потребности.'
+    };
+    var WEIGHT={'Сюжет':6,'Особенности':6,'Эмоции':5,'Здоровье':5,'Тело':5,'Катастрофы':5,'Отношения':4,'Семья':4,'Работа':4,'Путь':4,'Потери':4,'Решения':4,'Животные':3,'Природа':3,'Дом':3,'Предметы':3,'Люди':3};
+
+    function normalizeToken(t){return t.replace(/(ами|ями|ого|его|ому|ему|ыми|ими|ей|ой|ий|ый|ая|яя|ое|ее|ую|юю|ах|ях|ам|ям|ом|ем|ов|ев|ы|и|а|я|о|е|у|ю|ь)$/,'')||t;}
+    function negatedAt(lower,pos){var b=lower.slice(Math.max(0,pos-20),pos).match(/[а-яёa-z]+/g)||[];var last=b[b.length-1]||'';return last==='не'||last==='без'||last==='ни'||last==='нет';}
+    function locate(wl,tokens,lower){
+      var nw=normalizeToken(wl),forms={};
+      for(var i=0;i<tokens.length;i++){var t=tokens[i];
+        if(t===wl||(wl.length>=4&&t.indexOf(wl)===0)||(nw.length>=3&&t.length>=3&&normalizeToken(t)===nw))forms[t]=1;}
+      var formsList=Object.keys(forms);
+      for(var fi=0;fi<formsList.length;fi++){var f=formsList[fi];var pos=-1;
+        while((pos=lower.indexOf(f,pos+1))!==-1){if(!negatedAt(lower,pos))return pos;}}
+      return -1;
+    }
+    function findMatch(item,tokens,lower){
+      for(var w=0;w<item.words.length;w++){var wl=item.words[w].toLowerCase();var pos=locate(wl,tokens,lower);if(pos>=0)return {word:wl,pos:pos};}
+      return null;
+    }
+    var lastResult=null;
+    function interpretDream(text){
+      var lower=text.toLowerCase();
+      var tokens=(lower.match(/[а-яёa-z0-9]+/g)||[]);
+      function tokenHas(w){return locate(w.toLowerCase(),tokens,lower)>=0;}
+      var scored=[];
+      for(var i=0;i<DREAM_KEYS.length;i++){var item=DREAM_KEYS[i];var m=findMatch(item,tokens,lower);
+        if(m){scored.push({item:item,word:m.word,score:(WEIGHT[item.cat]||2)+m.word.length*0.15+(m.pos<40?1:0)});}}
+      scored.sort(function(a,b){return b.score-a.score;});
+      var emotions=scored.filter(function(s){return s.item.cat==='Эмоции';});
+      var images=scored.filter(function(s){return s.item.cat!=='Эмоции';});
+      var primary=images[0]||scored[0]||null;
+      var emotion=emotions[0]||null;
+      var supporting=images.slice(1,3);
+      var combo=null;
+      for(var c=0;c<COMBINATIONS.length;c++){var all=true;for(var k=0;k<COMBINATIONS[c].words.length;k++){if(!tokenHas(COMBINATIONS[c].words[k])){all=false;break;}}if(all){combo=COMBINATIONS[c];break;}}
+      if(!primary&&!combo){
+        return {category:'Общее',main:'В этом сне важнее всего эмоция. Вспомните, что вы чувствовали в самый яркий момент — часто сон отражает то, что вы недоговариваете себе в жизни.',images:[],emotion:null,question:'Что вы чувствовали в самый яркий момент сна?',step:'Опишите сон подробнее — с деталями и ощущениями, и ответ станет точнее.',matched:[]};
+      }
+      var p=primary?primary.item:null;
+      var main=combo?combo.short:(p?p.short:'');
+      var category=combo?'Комбинация образов':(p?p.cat:'Общее');
+      var question=p?p.detail:'Что вы чувствовали в самый яркий момент?';
+      var step=CAT_STEP[p?p.cat:'Эмоции']||CAT_STEP['Эмоции'];
+      var imgList=[],matchedWords=[];
+      if(p){imgList.push({label:primary.word,mean:p.short});matchedWords.push(primary.word);}
+      for(var s=0;s<supporting.length;s++){imgList.push({label:supporting[s].word,mean:supporting[s].item.short});matchedWords.push(supporting[s].word);}
+      return {category:category,main:main,images:imgList,emotion:emotion?emotion.item.short:null,question:question,step:step,matched:matchedWords};
+    }
+    function buildAnswerText(r){
+      var parts=['🌙 '+r.category,r.main];
+      if(r.matched&&r.matched.length)parts.push('Образы: '+r.matched.join(', '));
+      if(r.emotion)parts.push('Эмоция: '+r.emotion);
+      parts.push('Вопрос к себе: '+r.question);
+      parts.push('Маленький шаг: '+r.step);
+      parts.push('— Это толкование по образам, а не медицинская помощь.');
+      return parts.join('\n');
+    }
+
+    var form=document.getElementById('dreamForm'),status=document.getElementById('formStatus'),
+      answer=document.getElementById('answer'),answerBody=document.getElementById('answerBody'),
+      answerNote=document.getElementById('answerNote'),answerCategory=document.getElementById('answerCategory'),
+      loader=document.getElementById('loader'),submitBtn=document.getElementById('submitBtn'),
+      crisisBox=document.getElementById('crisisBox'),feedbackRow=document.getElementById('feedbackRow');
+    function showStatus(t,x){status.className='form-status '+t;status.textContent=x;}
+    function renderAnswer(r){
+      lastResult=r;
+      var h='';
+      h+='<div class="ans-sec"><div class="ans-sec-title">🎯 Простыми словами</div><p class="ans-main">'+escapeHtml(r.main)+'</p></div>';
+      if(r.images.length){
+        h+='<div class="ans-sec"><div class="ans-sec-title">🔍 Образы сна</div>';
+        h+='<div class="ans-chips">'+(r.matched||[]).map(function(w){return '<span class="ans-chip">«'+escapeHtml(w)+'»</span>';}).join('')+'</div>';
+        h+='<ul class="ans-list">';
+        for(var i=0;i<r.images.length;i++){h+='<li><strong>«'+escapeHtml(r.images[i].label)+'»</strong> — '+escapeHtml(r.images[i].mean)+'</li>';}
+        h+='</ul></div>';
+      }
+      if(r.emotion){h+='<div class="ans-sec"><div class="ans-sec-title">💭 Эмоция сна</div><p class="ans-line">'+escapeHtml(r.emotion)+'</p></div>';}
+      h+='<div class="ans-sec"><div class="ans-sec-title">❓ Вопрос к себе</div><p class="ans-line">'+escapeHtml(r.question)+'</p></div>';
+      h+='<div class="ans-sec"><div class="ans-sec-title">🌱 Маленький шаг</div><p class="ans-step">'+escapeHtml(r.step)+'</p></div>';
+      answerBody.innerHTML=h;
+      answerCategory.textContent=r.category;
+      answerNote.textContent='Это толкование по ключевым образам, а не медицинская помощь. Чем больше деталей сна — тем точнее ответ.';
+      feedbackRow.querySelectorAll('.feedback-btn').forEach(function(b){b.classList.remove('chosen');});
+    }
+
+    var HISTORY_KEY='antiai_dream_history',MAX_HISTORY=10,FB_KEY='antiai_feedback';
+    function loadHistory(){try{var d=localStorage.getItem(HISTORY_KEY);return d?JSON.parse(d):[];}catch(e){return[];}}
+    function saveHistory(a){try{localStorage.setItem(HISTORY_KEY,JSON.stringify(a.slice(0,MAX_HISTORY)));}catch(e){}}
+    function addToHistory(dream,r){var h=loadHistory();h.unshift({date:new Date().toISOString(),dream:dream.substring(0,2000),answer:r.main+' '+r.question+' '+r.step,cat:r.category});saveHistory(h);renderHistory();}
+    function renderHistory(){
+      var list=document.getElementById('historyList'),hist=loadHistory();
+      if(!hist.length){list.innerHTML='<div class="history-empty">Пока пусто — расскажите первый сон выше ☝️</div>';return;}
+      list.innerHTML=hist.map(function(h,i){var d=new Date(h.date);var ds=d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+' в '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+        return '<div class="history-item" data-idx="'+i+'" tabindex="0" role="button"><div class="history-item-date"><span>📅 '+escapeHtml(ds)+'</span><span class="answer-category" style="font-size:.72rem;">'+escapeHtml(h.cat)+'</span></div><div class="history-item-text">💭 '+escapeHtml(h.dream)+'</div><div class="history-item-ans">🌙 '+escapeHtml(h.answer)+'</div></div>';}).join('');
+      list.querySelectorAll('.history-item').forEach(function(el){function open(){var it=loadHistory()[+el.dataset.idx];if(it){dreamEl.value=it.dream;updateCounter();dreamEl.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});dreamEl.focus();}}el.addEventListener('click',open);el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});
+    }
+    document.getElementById('clearHistory').addEventListener('click',function(){if(confirm('Удалить всю историю снов?')){localStorage.removeItem(HISTORY_KEY);renderHistory();toast('История очищена');}});
+
+    form.addEventListener('submit',function(e){
+      e.preventDefault();status.className='form-status';answer.classList.remove('visible');crisisBox.classList.remove('visible');
+      var dream=form.dream.value.trim(),agree=form.agree.checked;
+      if(dream.replace(/\s/g,'').length<10){showStatus('err','Опишите сон подробнее — минимум 10 символов.');form.dream.focus();return;}
+      if(dream.length>2000){showStatus('err','Слишком длинный текст — максимум 2000 символов.');form.dream.focus();return;}
+      if(!agree){showStatus('err','Нужно подтвердить, что вы понимаете: это не медицинская помощь.');form.agree.focus();return;}
+      if(isCrisis(dream)){crisisBox.classList.add('visible');crisisBox.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'center'});return;}
+      loader.classList.add('visible');loader.setAttribute('aria-hidden','false');submitBtn.disabled=true;submitBtn.textContent='⏳ Думаю...';submitBtn.setAttribute('aria-busy','true');
+      setTimeout(function(){
+        var r=interpretDream(dream);renderAnswer(r);
+        loader.classList.remove('visible');loader.setAttribute('aria-hidden','true');answer.classList.add('visible');
+        submitBtn.disabled=false;submitBtn.textContent='🌙 Что это значит?';submitBtn.removeAttribute('aria-busy');
+        showStatus('ok','Готово — расшифровка ниже.');
+        answer.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
+        addToHistory(dream,r);form.dream.value='';form.agree.checked=false;updateCounter();
+      },600);
+    });
+    document.getElementById('copyAnswer').addEventListener('click',function(){copyToClipboard(lastResult?buildAnswerText(lastResult):answerBody.innerText,this);});
+    document.getElementById('shareAnswer').addEventListener('click',async function(){var text=lastResult?buildAnswerText(lastResult):answerBody.innerText;if(navigator.share){try{await navigator.share({title:'Мой сон и его значение',text:text,url:location.href});return;}catch(e){}}copyToClipboard(text,this);});
+    feedbackRow.addEventListener('click',function(e){var btn=e.target.closest('.feedback-btn');if(!btn)return;feedbackRow.querySelectorAll('.feedback-btn').forEach(function(b){b.classList.remove('chosen');});btn.classList.add('chosen');
+      try{var f=JSON.parse(localStorage.getItem(FB_KEY)||'{"up":0,"down":0}');f[btn.dataset.vote]=(f[btn.dataset.vote]||0)+1;localStorage.setItem(FB_KEY,JSON.stringify(f));}catch(err){}
+      toast('Спасибо за отзыв!');});
+
+    /* ===== PWA: иконки и manifest из favicon (с фолбэком) ===== */
+    var logoImg=new Image(),logoReady=false;
+    function loadLogo(src){logoImg=new Image();logoImg.onload=function(){logoReady=true;buildPwa();};logoImg.onerror=function(){logoReady=false;buildPwa();};logoImg.src=src;}
+    function iconCanvas(s,mask){
+      var c=document.createElement('canvas');c.width=c.height=s;var x=c.getContext('2d');
+      var g=x.createLinearGradient(0,0,s,s);g.addColorStop(0,'#2a1f5e');g.addColorStop(1,'#0f1220');x.fillStyle=g;x.fillRect(0,0,s,s);
+      var pad=Math.round(s*(mask?0.15:0.12));
+      if(logoReady){var iw=logoImg.naturalWidth||1,ih=logoImg.naturalHeight||1,box=s-pad*2,sc=Math.min(box/iw,box/ih),dw=iw*sc,dh=ih*sc;x.drawImage(logoImg,(s-dw)/2,(s-dh)/2,dw,dh);}
+      else{x.fillStyle='#e0d4ff';x.beginPath();x.arc(s/2,s/2,s*0.28,0,7);x.fill();x.fillStyle='#0f1220';x.beginPath();x.arc(s/2+s*0.12,s/2-s*0.06,s*0.24,0,7);x.fill();}
+      return c;
+    }
+    function buildPwa(){
+      try{
+        var i192=iconCanvas(192,false).toDataURL('image/png'),i512=iconCanvas(512,false).toDataURL('image/png'),i512m=iconCanvas(512,true).toDataURL('image/png'),i180=iconCanvas(180,false).toDataURL('image/png');
+        document.getElementById('appleIcon').href=i180;
+        var man={name:'Анти-ИИ Сонник',short_name:'Сонник',description:'Бесплатный социальный сонник без нейросетей',lang:'ru',start_url:location.href.split('#')[0],scope:location.href.replace(/[^/]*$/,''),display:'standalone',background_color:'#0f1220',theme_color:'#0f1220',icons:[{src:i192,sizes:'192x192',type:'image/png',purpose:'any'},{src:i512,sizes:'512x512',type:'image/png',purpose:'any'},{src:i512m,sizes:'512x512',type:'image/png',purpose:'maskable'}]};
+        document.getElementById('manifestLink').href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(man));
+      }catch(e){}
+    }
+    loadLogo('favicon.ico');
+
+    /* ===== Генератор ассетов (детерминированные звёзды) ===== */
+    function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+    function ogCanvas(){
+      var c=document.createElement('canvas');c.width=1200;c.height=630;var x=c.getContext('2d');
+      var g=x.createLinearGradient(0,0,1200,630);g.addColorStop(0,'#2a1f5e');g.addColorStop(1,'#0f1220');x.fillStyle=g;x.fillRect(0,0,1200,630);
+      var rnd=mulberry32(42);x.fillStyle='rgba(255,255,255,.7)';for(var i=0;i<60;i++){x.beginPath();x.arc(rnd()*1200,rnd()*630,rnd()*2+0.5,0,7);x.fill();}
+      if(logoReady){x.save();x.beginPath();x.arc(170,315,110,0,7);x.clip();var iw=logoImg.naturalWidth||1,ih=logoImg.naturalHeight||1,sc=Math.min(220/iw,220/ih),dw=iw*sc,dh=ih*sc;x.drawImage(logoImg,170-dw/2,315-dh/2,dw,dh);x.restore();}
+      else{x.fillStyle='#e0d4ff';x.beginPath();x.arc(170,315,110,0,7);x.fill();x.fillStyle='#2a1f5e';x.beginPath();x.arc(214,287,96,0,7);x.fill();}
+      x.fillStyle='#ffffff';x.font='700 64px system-ui,Arial';x.fillText('Анти-ИИ Сонник',340,270);
+      x.fillStyle='#a5f3fc';x.font='400 34px system-ui,Arial';x.fillText('напишите сон — мы скажем, что он значит',340,330);
+      x.fillStyle='#a7abc7';x.font='400 26px system-ui,Arial';x.fillText('бесплатно · офлайн · без нейросетей · анонимно',340,385);
+      x.fillStyle='#34d399';x.font='700 26px system-ui,Arial';x.fillText('Anti-AI Shield · ancf-hue.github.io',340,440);
+      return c;
+    }
+    function dlCanvas(c,name){var a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=name;document.body.appendChild(a);a.click();a.remove();}
+    function assetMsg(t){document.getElementById('assetMsg').textContent=t;}
+    function warnLogo(){if(!logoReady)assetMsg('Логотип не загружен — картинки будут с фолбэк-луной. Выбери favicon вручную для точного логотипа.');}
+    document.getElementById('assetFile').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){loadLogo(r.result);assetMsg('Логотип загружен ✓');};r.readAsDataURL(f);});
+    document.getElementById('dlOg').addEventListener('click',function(){warnLogo();try{dlCanvas(ogCanvas(),'og-image.png');}catch(e){assetMsg('Ошибка canvas. Открой через сервер или выбери логотип.');}});
+    document.getElementById('dl180').addEventListener('click',function(){warnLogo();try{dlCanvas(iconCanvas(180,false),'apple-touch-icon.png');}catch(e){}});
+    document.getElementById('dl192').addEventListener('click',function(){warnLogo();try{dlCanvas(iconCanvas(192,false),'icon-192.png');}catch(e){}});
+    document.getElementById('dl512').addEventListener('click',function(){warnLogo();try{dlCanvas(iconCanvas(512,false),'icon-512.png');}catch(e){}});
+    document.getElementById('dlAssets').addEventListener('click',function(){
+      warnLogo();
+      try{
+        var jobs=[[ogCanvas(),'og-image.png'],[iconCanvas(180,false),'apple-touch-icon.png'],[iconCanvas(192,false),'icon-192.png'],[iconCanvas(512,false),'icon-512.png']];
+        jobs.forEach(function(j,i){setTimeout(function(){dlCanvas(j[0],j[1]);},i*500);});
+        assetMsg('Скачиваются 4 PNG (с паузами). Если браузер спросит разрешение на несколько загрузок — разреши.');
+        toast('4 PNG скачиваются');
+      }catch(e){assetMsg('Ошибка canvas. Открой через сервер или выбери логотип вручную.');}
+    });
+    document.getElementById('prevOg').addEventListener('click',function(){try{var p=document.getElementById('ogPrev');p.src=ogCanvas().toDataURL('image/png');p.style.display='block';}catch(e){assetMsg('Ошибка предпросмотра.');}});
+
+    /* ===== Портативная копия: клон + очистка приватного ===== */
+    var FALLBACK_ICON='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f1220"/><path d="M42 12a22 22 0 1 0 10 40 24 24 0 0 1-10-40z" fill="#e0d4ff"/></svg>');
+    function buildOfflineSource(){
+      var clone=document.documentElement.cloneNode(true);
+      function q(s){return clone.querySelector(s);}
+      var d=q('#dream');if(d){d.textContent='';d.removeAttribute('value');}
+      var hl=q('#historyList');if(hl)hl.innerHTML='<div class="history-empty">Пока пусто — расскажите первый сон выше ☝️</div>';
+      var ab=q('#answerBody');if(ab)ab.innerHTML='';
+      var an=q('#answerNote');if(an)an.textContent='';
+      var ac=q('#answerCategory');if(ac)ac.textContent='';
+      var aw=q('#answer');if(aw)aw.classList.remove('visible');
+      var cb=q('#crisisBox');if(cb)cb.classList.remove('visible');
+      var fs=q('#formStatus');if(fs){fs.className='form-status';fs.textContent='';}
+      var ld=q('#loader');if(ld){ld.classList.remove('visible');ld.setAttribute('aria-hidden','true');}
+      var sb=q('#submitBtn');if(sb){sb.disabled=false;sb.textContent='🌙 Что это значит?';sb.removeAttribute('aria-busy');}
+      var cc=q('#charCounter');if(cc){cc.textContent='мин. 10 символов';cc.className='char-counter';}
+      var tb=q('#starsBg');if(tb)tb.innerHTML='';
+      var op=q('#ogPrev');if(op){op.style.display='none';op.removeAttribute('src');}
+      var am=q('#assetMsg');if(am)am.textContent='Если favicon.ico не загружается, выбери логотип вручную.';
+      var tt=q('#toast');if(tt){tt.classList.remove('visible');tt.textContent='';}
+      var ag=q('#agree');if(ag)ag.removeAttribute('checked');
+      clone.querySelectorAll('.feedback-btn.chosen').forEach(function(b){b.classList.remove('chosen');});
+      return '<!DOCTYPE html>\n'+clone.outerHTML;
+    }
+    function bufToB64(buf){var u=new Uint8Array(buf),s='';for(var i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s);}
+    document.getElementById('dlOffline').addEventListener('click',async function(){
+      var src=buildOfflineSource();
+      var uri=FALLBACK_ICON;
+      try{var r=await fetch('favicon.ico',{cache:'no-store'});
+        var ct=(r.headers.get('content-type')||'').toLowerCase();
+        if(r.ok&&ct.indexOf('text/html')===-1)uri='data:image/x-icon;base64,'+bufToB64(await r.arrayBuffer());
+      }catch(e){}
+      src=src.replace(/href="favicon\.ico"/g,'href="'+uri+'"').replace(/src="favicon\.ico"/g,'src="'+uri+'"');
+      download('анти-ии-сонник.html',new Blob([src],{type:'text/html;charset=utf-8'}));
+      toast('Портативная копия скачана (без снов и истории)');
+    });
+
+    updateCounter();renderHistory();
+  })();
+  </script>
+</body>
+</html>
